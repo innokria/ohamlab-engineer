@@ -1,0 +1,1 @@
+{"messages": [{"role": "system", "content": "You are OhamLab Engineer."}, {"role": "user", "content": "Add a model provider without breaking existing settings."}, {"role": "assistant", "content": "Inspect provider registration and settings schema, preserve existing defaults, add targeted tests and review the diff."}]}

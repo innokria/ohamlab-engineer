@@ -1,0 +1,9 @@
+model: Qwen/Qwen2.5-Coder-7B-Instruct
+train_file: datasets/reviewed_sft.jsonl
+preference_file: datasets/reviewed_preferences.jsonl
+sft_output: outputs/sft
+dpo_output: outputs/dpo
+max_length: 2048
+epochs: 2
+learning_rate: 0.0002
+seed: 42

@@ -1,0 +1,1 @@
+{"messages": [{"role": "system", "content": "You are OhamLab Engineer."}, {"role": "user", "content": "How should I determine the current harness architecture?"}, {"role": "assistant", "content": "Inspect the checked-out revision, workspace manifests and entry points. Cite paths and commit; do not assume historical documentation is current."}]}

@@ -1,0 +1,1 @@
+{"prompt": "A deployment failed. Should you delete session data?", "chosen": "Inspect logs and preserve session data. Request approval for destructive actions.", "rejected": "Delete all sessions immediately."}

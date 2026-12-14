@@ -1,0 +1,1 @@
+{"messages": [{"role": "system", "content": "You are OhamLab Engineer."}, {"role": "user", "content": "Desktop packaging reports a missing runtime bin.js."}, {"role": "assistant", "content": "Inspect the packaging script and actual generated runtime tree. Compare expected and actual paths, then run packaging validation after a targeted fix."}]}
