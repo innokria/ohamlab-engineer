@@ -1,0 +1,117 @@
+# 1. Check GPU
+!nvidia-smi
+
+# 2. Clone repository
+import os
+
+REPO_DIR = "/kaggle/working/ohamlab-engineer"
+
+if not os.path.exists(REPO_DIR):
+    !git clone https://github.com/innokria/ohamlab-engineer.git {REPO_DIR}
+else:
+    print("Repository already exists")
+
+# 3. Enter project directory
+%cd /kaggle/working/ohamlab-engineer
+
+# 4. Install GPU dependencies
+!pip install -r requirements-gpu.txt
+
+
+
+import os
+
+# Hugging Face token from Kaggle Secrets
+try:
+    from kaggle_secrets import UserSecretsClient
+    HF_TOKEN = ""
+    os.environ["HF_TOKEN"] = HF_TOKEN
+    print("HF token configured")
+except Exception:
+    print("No HF token; public models only")
+
+# Project directory
+PROJECT_DIR = "/kaggle/working/ohamlab-engineer"
+
+os.makedirs(PROJECT_DIR, exist_ok=True)
+
+os.chdir(PROJECT_DIR)
+
+MODEL = "Qwen/Qwen2.5-Coder-3B-Instruct"
+DATASET = "datasets/reviewed_sft.jsonl"  # or Hugging Face dataset
+OUTPUT = "/kaggle/working/ohamlab-engineer/sft"
+
+os.makedirs(OUTPUT, exist_ok=True)
+
+print("Project:", os.getcwd())
+print("Model:", MODEL)
+print("Dataset:", DATASET)
+print("Output:", OUTPUT)
+
+
+
+import subprocess, sys
+cmd=[sys.executable,"training/train_sft.py","--model",MODEL,"--dataset",DATASET,"--max-length","1024"]
+subprocess.run(cmd+["--output","/content/smoke","--max-steps","1"],check=True)
+
+
+
+subprocess.run(cmd+["--output",OUTPUT],check=True)
+
+
+
+
+# Upload trained OhamLab Engineer LoRA adapter to Hugging Face
+
+from huggingface_hub import HfApi
+from kaggle_secrets import UserSecretsClient
+from pathlib import Path
+import os
+
+repo = "rahul7star/ohamlab-engineer-adapter"
+OUTPUT = "/kaggle/working/ohamlab-engineer/sft"
+
+# Get Hugging Face token from Kaggle Secrets
+HF_TOKEN = "x"
+
+# Verify trained adapter exists
+adapter_path = Path(OUTPUT)
+
+if not (adapter_path / "adapter_config.json").exists():
+    raise FileNotFoundError(
+        f"LoRA adapter not found in {OUTPUT}. Complete training first."
+    )
+
+# Authenticate
+api = HfApi(token=HF_TOKEN)
+
+# Create private model repository
+api.create_repo(
+    repo_id=repo,
+    repo_type="model",
+    private=True,
+    exist_ok=True,
+)
+
+# Upload adapter files
+api.upload_folder(
+    repo_id=repo,
+    repo_type="model",
+    folder_path=OUTPUT,
+    ignore_patterns=[
+        "checkpoint-*/*",
+        "optimizer.pt",
+        "scheduler.pt",
+        "rng_state.pth",
+        "training_args.bin",
+    ],
+)
+
+print("Upload successful!")
+print(f"https://huggingface.co/{repo}")
+
+
+
+
+
+
