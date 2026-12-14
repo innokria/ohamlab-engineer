@@ -143,6 +143,52 @@ Before serious training, reserve unseen validation and test tasks grouped by iss
 
 ## Training on Google Colab
 
+### One-click T4 notebook: clone → train → publish
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/innokria/ohamlab-engineer/blob/main/colab/train_t4.ipynb)
+
+The notebook downloads the repository directly from GitHub, installs GPU dependencies, mounts Google Drive, runs a one-step QLoRA smoke test and then performs full SFT. Its final cell optionally publishes the trained adapter to Hugging Face.
+
+1. Ensure `colab/train_t4.ipynb` is committed to the `main` branch. The badge assumes a public repository; for private access, open the notebook from an authenticated GitHub connection or upload the notebook and repository ZIP manually.
+2. Select **Runtime → Change runtime type → T4 GPU**.
+3. Add `HF_TOKEN` in Colab Secrets with write access to the destination model repository. Grant notebook access and accept any gated base-model terms.
+4. Run the setup cells, then edit the configuration cell as follows (use a fresh output directory for each run):
+
+```python
+MODEL = "Qwen/Qwen2.5-Coder-3B-Instruct"
+DATASET = "rahul7star/ohamlab-engineer-sft"
+OUTPUT = "/content/drive/MyDrive/ohamlab-engineer/qwen3b-sft-v1"
+```
+
+5. Run the smoke-test cell. Continue to the full-training cell only if it succeeds. For offline dataset preparation, set `DATASET = "datasets/reviewed_sft.jsonl"` instead.
+6. Review training loss and run the inference and benchmark checks documented below. Then replace the optional final notebook cell with the following to publish only the final adapter and tokenizer artifacts (not optimizer checkpoints):
+
+```python
+import os
+from pathlib import Path
+from huggingface_hub import HfApi
+
+HF_MODEL = "rahul7star/ohamlab-engineer-3b"
+assert Path(OUTPUT, "adapter_config.json").is_file()
+assert any(Path(OUTPUT).glob("adapter_model.*"))
+api = HfApi(token=os.environ["HF_TOKEN"])
+api.create_repo(HF_MODEL, repo_type="model", private=True, exist_ok=True)
+api.upload_folder(
+    repo_id=HF_MODEL,
+    repo_type="model",
+    folder_path=OUTPUT,
+    allow_patterns=["adapter_*", "tokenizer*", "special_tokens_map.json",
+                    "added_tokens.json", "vocab*", "merges.txt",
+                    "chat_template*", "README.md"],
+    commit_message="Publish OhamLab Engineer QLoRA adapter",
+)
+print(f"https://huggingface.co/{HF_MODEL}")
+```
+
+The destination is [rahul7star/ohamlab-engineer-3b](https://huggingface.co/rahul7star/ohamlab-engineer-3b) after successful publishing. New repositories are private; an existing repository retains its visibility, so check it before uploading. Contributors should replace the namespace with their own account. The result is a PEFT adapter, not merged standalone model weights; inference requires the original base model.
+
+**Execution status:** the existing notebook defaults to local JSONL and has publishing commented out intentionally. The configuration and publishing cell above enable the Hugging Face-to-Hugging Face workflow. GPU execution and remote publishing still require validation in Colab.
+
 ### 1. Configure the runtime
 
 Open `colab/train_t4.ipynb` in Colab. Select **Runtime → Change runtime type → T4 GPU**. Run `!nvidia-smi` and confirm a CUDA GPU is attached. T4 has approximately 16 GB nominal VRAM and uses FP16, not BF16.
