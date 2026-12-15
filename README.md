@@ -1,3 +1,5 @@
+> **Start here:** [Integrated agent quickstart](START_HERE.md). This adds a read-only agent prototype and text inference API; older sections describe the training foundation.
+
 # OhamLab Engineer Pro
 
 **An open-model engineering intelligence and training framework for OhamLab Harness.**
