@@ -1,1 +1,38 @@
-{"model":"rahul7star/ohamlab-engineer-merged","repositories":[{"name":"harness","url":"https://github.com/innokria/ohamlab-harness.git","branches":["main","feature-desktop-app"]}],"dataset":{"repository":"rahul7star/ohamlab-enginner-data","filename":"ohamlab_engineer_5000.csv"}}
+{
+  "model": "rahul7star/ohamlab-engineer-merged",
+  "repositories": [
+    {
+      "name": "harness",
+      "url": "https://github.com/innokria/ohamlab-harness.git",
+      "branches": [
+        "main",
+        "feature-desktop-app"
+      ]
+    },
+    {
+      "name": "engineer",
+      "url": "https://github.com/innokria/ohamlab-engineer.git",
+      "branches": [
+        "main"
+      ]
+    },
+    {
+      "name": "agent-lab",
+      "url": "https://github.com/innokria/ohamlab-agent-lab.git",
+      "branches": [
+        "main"
+      ]
+    },
+    {
+      "name": "voicestudio",
+      "url": "https://github.com/innokria/ohamlab-voicestudio.git",
+      "branches": [
+        "main"
+      ]
+    }
+  ],
+  "dataset": {
+    "repository": "rahul7star/ohamlab-enginner-data",
+    "filename": "ohamlab_engineer_5000.csv"
+  }
+}

@@ -472,3 +472,13 @@ Priorities: validate the T4 training stack, curate verified examples, expand hel
 
 ## Persistent runtime V2
 See [PERSISTENT_QUICKSTART.md](PERSISTENT_QUICKSTART.md) for the new runtime.
+
+## Persistent agent V2.1
+See [PERSISTENT_QUICKSTART.md](PERSISTENT_QUICKSTART.md) for automatic prompt loading, onboarding and resumable model-assisted analysis.
+
+## FastAPI knowledge integration
+
+See [FASTAPI.md](FASTAPI.md) for direct retrieval and provider setup.
+
+## Latest local service setup
+See [FINAL_QUICKSTART.md](FINAL_QUICKSTART.md) for the agent creation, installation, Harness integration and acceptance prompts.

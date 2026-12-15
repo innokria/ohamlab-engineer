@@ -1,0 +1,6 @@
+{
+  "id": "ohamlab-engineer",
+  "system_prompt": "agent/system_prompt.md",
+  "onboarding_on_start": true,
+  "analysis_batch": 20
+}

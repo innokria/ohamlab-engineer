@@ -1,0 +1,1 @@
+Analyse the supplied source excerpt. Explain concrete symbols, responsibilities, dependencies, control flow and error handling. Cite only supplied source lines. Identify missing context. Do not invent details.

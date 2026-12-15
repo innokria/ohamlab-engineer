@@ -1,0 +1,2 @@
+# Create OhamLab Engineer in Harness
+Create a persistent agent named OhamLab Engineer, ID ohamlab-engineer. Use your existing configured coding LLM. Read AGENT.md and agent/system_prompt.md from this repository as permanent instructions. Register the knowledge service using prompts/harness_integration.md. If persistent agent registration is unavailable, report that limitation rather than inventing configuration. Do not replace the existing Harness model.
