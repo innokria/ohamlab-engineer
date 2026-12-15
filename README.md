@@ -469,3 +469,6 @@ Never commit tokens, private logs, credentials, raw sensitive conversations or u
 Priorities: validate the T4 training stack, curate verified examples, expand held-out functional tasks, compare adapters against base models, and integrate retrieval and tools into OhamLab Harness. Scale training only when evaluation supports it.
 
 **License:** No repository license is included in the supplied v0.2 archive. The maintainer should select a license and review third-party obligations before public distribution.
+
+## Persistent runtime V2
+See [PERSISTENT_QUICKSTART.md](PERSISTENT_QUICKSTART.md) for the new runtime.
